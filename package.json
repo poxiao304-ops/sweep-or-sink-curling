@@ -1,0 +1,12 @@
+{
+  "name": "sweep-or-sink-curling",
+  "version": "1.0.0",
+  "description": "SWEEP OR SINK: Curling - 10 Ends, 3 AI Rivals, Live Sweep Physics, Replay Every Shot",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "shoot": "node tools/shoot.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "hand-in": "node main.ts"
+  }
+}
