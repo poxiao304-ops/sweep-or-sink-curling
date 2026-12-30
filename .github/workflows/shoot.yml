@@ -1,0 +1,29 @@
+name: shoot
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: capture
+        run: |
+          python3 -m http.server 8765 --directory game &
+          sleep 2
+          node tools/shoot.mjs
+          ls -l screenshots
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          git rm -q .github/workflows/shoot.yml
+          git commit -m "Add screenshots for dossier"
+          git push
